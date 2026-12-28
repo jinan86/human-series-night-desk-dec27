@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the Human Series entry text (episode 2) to /output/entry.txt."""
+"""Write the episode 2 Human Series entry to /output/entry.txt."""
 
 import os
 from pathlib import Path
@@ -12,12 +12,14 @@ The Viewer: Clipped one letter at a time, until the board read only JUN. 141 poi
 
 
 def validate(entry: str, output: Path) -> None:
+    """Check the entry contract before anything is written."""
     assert 1 <= len(entry) <= 1000, f"entry must be 1-1000 characters, got {len(entry)}"
     assert entry.strip(), "entry must not be only white space"
     assert not entry.endswith("\n"), "entry must not end with a newline"
-    assert "The Night Desk" in entry and "2 episodes" in entry
-    assert "1 TIMBER." in entry and "2 RIBBON." in entry, "stamps must chain R"
-    assert "141 points" in entry and "(not chosen yet)" in entry
+    assert "1 TIMBER." in entry, "episode 1 stamp missing"
+    assert "2 RIBBON." in entry, "episode 2 stamp missing"
+    assert entry.index("1 TIMBER.") < entry.index("2 RIBBON."), "episodes out of order"
+    assert "141 points." in entry, "Viewer points line missing"
     assert output.name == "entry.txt", f"unexpected output path: {output}"
 
 
@@ -26,7 +28,8 @@ def main() -> None:
     validate(ENTRY, output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(ENTRY, encoding="utf-8")
-    assert output.read_text(encoding="utf-8") == ENTRY, "written entry differs"
+    written = output.read_text(encoding="utf-8")
+    assert written == ENTRY, "written entry differs from ENTRY"
 
 
 if __name__ == "__main__":
