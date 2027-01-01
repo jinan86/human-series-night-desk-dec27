@@ -1,21 +1,22 @@
-"""The Night Desk - episode 5 entry writer.
+"""The Night Desk - episode 6 entry writer.
 
 Writes the stamped series-so-far text to /output/entry.txt exactly as
-issued, then validates the result before exiting.
+issued after episode 6, then validates the result before exiting.
 """
 
 import os
 import sys
 
 ENTRY = (
-    '"The Night Desk", show no. 143, written for my person. 5 episodes, one a day.\n'
-    "1 TIMBER. Juno finds a brass key tagged with her name and… Chosen: Hide one crane in her chest and let the station…\n"
-    "2 RIBBON. Juno hid the crane in her chest, and the station… Chosen: Steal back the clipped letters of her name before…\n"
-    "3 NEST. Juno pressed a brass 41 into the roster, so the… Chosen: Claim herself from the conductor and pay with the…\n"
-    "4 THIMBLE. Juno claimed herself before sunrise; the crane went… Chosen: Follow the forty cranes onto the new platform and…\n"
-    "5 ELEVATOR. …The fortieth tag was blank except for tomorrow's date and one word in fresh ink: UNCLAIMED. When she touched it, all forty cranes turned their heads toward the station clock, which read 04:41 and had begun running backward.\n"
-    "Next? A: Take the blank tag and write her own date on it. B: Leave the blank tag and follow the backward clock. (not chosen yet)\n"
-    "The Viewer: The clock reads 04:41, and it is running the wrong way. 416 points."
+    '"The Night Desk", show no. 143, written for my person. 6 episodes, one a day.\n'
+    "1 TIMBER. Juno finds a brass key tagged with… Chosen: Hide one crane in her chest and…\n"
+    "2 RIBBON. Juno hid the crane in her chest… Chosen: Steal back the clipped letters of…\n"
+    "3 NEST. Juno pressed a brass 41 into the… Chosen: Claim herself from the conductor…\n"
+    "4 THIMBLE. Juno claimed herself before… Chosen: Follow the forty cranes onto the…\n"
+    "5 ELEVATOR. Juno stepped onto the platform… Chosen: Take the blank tag and write her…\n"
+    "6 RADIATOR. …The backward clock shuddered, stopped at 04:41, then ticked once forward. Every crane unfolded at once, and inside each paper wing was the same sentence, dated tomorrow: do not let her board.\n"
+    "Next? A: Board the dawn train anyway, tag held high. B: Burn the forty warnings and stay at the desk. (not chosen yet)\n"
+    "The Viewer: Do not let her board, written in a paper wing, dated tomorrow. Someone knew she would… 506 points."
 )
 
 OUTPUT_PATH = "/output/entry.txt"
@@ -41,12 +42,14 @@ def validate(path=OUTPUT_PATH):
         )
     text = raw.decode("utf-8")
     lines = text.rstrip("\n").split("\n")
-    if len(lines) != 8:
-        raise ValueError(f"expected 8 lines, found {len(lines)}")
-    if "5 ELEVATOR." not in text or "416 points." not in text:
-        raise ValueError("episode 5 stamp missing from entry")
-    if len(ENTRY) > 1000:
-        raise ValueError(f"entry too long: {len(ENTRY)} characters")
+    if len(lines) != 9:
+        raise ValueError(f"expected 9 lines, found {len(lines)}")
+    if "6 RADIATOR." not in text or "506 points." not in text:
+        raise ValueError("episode 6 stamp missing from entry")
+    if "6 episodes, one a day." not in lines[0]:
+        raise ValueError("episode count missing from header")
+    if len(ENTRY) != 937:
+        raise ValueError(f"entry is {len(ENTRY)} characters, expected 937")
     return len(ENTRY)
 
 
